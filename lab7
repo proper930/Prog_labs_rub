@@ -122,21 +122,26 @@ int main() {
 #define _CRT_SECURE_NO_WARNINGS
 #include <stdio.h>
 #include <locale.h>
+#include <stdbool.h>
+
+struct Date {
+	int day, month, year;
+};
 
 struct Student {
 	char sur[50];
 	char nam[50];
-	int day, month, year;
+	struct Date birth;
 	int fiz, mat, inf;
 };
 
 int main() {
 	setlocale(LC_ALL, "rus");
 	const int max = 100;
+	char subjects[3][20] = { "Физика", "Математика", "Информатика" };
 	struct Student st[max], temp;
 	int n;
 
-	// 1. Ввод количества и данных студентов (общий для обеих задач)
 	do {
 		printf("Введите количество студентов: ");
 		scanf("%d", &n);
@@ -152,21 +157,22 @@ int main() {
 		printf("Имя: ");
 		scanf("%49s", st[i].nam);
 		printf("День рождения (день, месяц, год): ");
-		scanf("%d %d %d", &st[i].day, &st[i].month, &st[i].year);
-		printf("Баллы (физика, математика, информатика): ");
-		scanf("%d %d %d", &st[i].fiz, &st[i].mat, &st[i].inf);
+		scanf("%d %d %d", &st[i].birth.day, &st[i].birth.month, &st[i].birth.year);
+		printf("Баллы:\n");
+		printf("%s: ", subjects[0]);
+		scanf("%d", &st[i].fiz);
+		printf("%s: ", subjects[1]);
+		scanf("%d", &st[i].mat);
+		printf("%s: ", subjects[2]);
+		scanf("%d", &st[i].inf);
 	}
 
-	// Вывод исходной таблицы
 	printf("\nИсходный список:\n");
 	printf("%-15s %-15s %-15s %s\n", "Фамилия", "Имя", "День рождения", "Баллы");
 	for (int i = 0; i < n; i++) {
-		printf("%-15s %-15s %02d.%02d.%04d      %d %d %d\n",
-			st[i].sur, st[i].nam, st[i].day, st[i].month, st[i].year,
-			st[i].fiz, st[i].mat, st[i].inf);
+		printf("%-15s %-15s %02d.%02d.%04d      %d %d %d\n", st[i].sur, st[i].nam, st[i].birth.day, st[i].birth.month, st[i].birth.year, st[i].fiz, st[i].mat, st[i].inf);
 	}
 
-	// 2. ЗАДАЧА 12: Сортировка по предмету физика и вывод всего списка
 	for (int i = 0; i < n - 1; i++) {
 		for (int j = 0; j < n - i - 1; j++) {
 			if (st[j].fiz > st[j + 1].fiz) {
@@ -177,15 +183,12 @@ int main() {
 		}
 	}
 
-	printf("\nРезультат 12 задачи (сортировка по физике):\n");
+	printf("\nРезультат 12 задачи (сортировка по предмету %s):\n", subjects[0]);
 	printf("%-15s %-15s %-15s %s\n", "Фамилия", "Имя", "День рождения", "Баллы");
 	for (int i = 0; i < n; i++) {
-		printf("%-15s %-15s %02d.%02d.%04d      %d %d %d\n",
-			st[i].sur, st[i].nam, st[i].day, st[i].month, st[i].year,
-			st[i].fiz, st[i].mat, st[i].inf);
+		printf("%-15s %-15s %02d.%02d.%04d      %d %d %d\n", st[i].sur, st[i].nam, st[i].birth.day, st[i].birth.month, st[i].birth.year, st[i].fiz, st[i].mat, st[i].inf);
 	}
 
-	// 3. ЗАДАЧА 24: Средний балл группы и отбор по буквам B, D, E
 	double sum_group = 0;
 	for (int i = 0; i < n; i++) {
 		sum_group += (st[i].fiz + st[i].mat + st[i].inf) / 3.0;
@@ -193,21 +196,20 @@ int main() {
 	double avg_group = sum_group / n;
 
 	printf("\nРезультат 24 задачи (средний балл группы: %.2f):\n", avg_group);
-	int found = 0;
-
+	bool found = false;
 	for (int i = 0; i < n; i++) {
 		double avg_student = (st[i].fiz + st[i].mat + st[i].inf) / 3.0;
 		char first = st[i].sur[0];
 		if ((first == 'B' || first == 'D' || first == 'E' || first == 'В' || first == 'Е') && avg_student > avg_group) {
-			if (found == 0) {
+			if (!found) {
 				printf("%-15s %s\n", "Фамилия", "Оценки (физ, мат, инф)");
 			}
 			printf("%-15s %d %d %d\n", st[i].sur, st[i].fiz, st[i].mat, st[i].inf);
-			found = 1;
+			found = true;
 		}
 	}
 
-	if (found == 0) {
+	if (!found) {
 		printf("Студентов, подходящих под условие, в группе нет.\n");
 	}
 
