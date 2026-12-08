@@ -215,3 +215,255 @@ int main() {
 
 	return 0;
 }
+пример 15 варианта
+#define _CRT_SECURE_NO_WARNINGS
+#include <stdio.h>
+
+const int N = 3;            // kolichestvo studentov v gruppe
+const int MAX_EX = 5;       // maksimum ekzamenov (ot 3 do 5)
+const int YEAR_MIN = 1970;  // samyj rannij god rozhdeniya
+const int YEAR_MAX = 2010;  // samyj pozdnij god rozhdeniya
+
+// nazvaniya ekzamenov (v programme ispolzuyutsya pervye ex shtuk)
+const char* PREDMET[MAX_EX] = { "Fizika", "Matematika", "Informatika", "Himiya", "Istoriya" };
+
+// tip dannyh dlya daty
+struct Date
+{
+    short day, month;   // den (1-31) i mesyac (1-12): hvataet short
+    int year;
+};
+
+struct Student
+{
+    char surname[30];
+    char name[30];
+    Date birth;
+    int ball[MAX_EX];
+};
+
+// visokosnyj li god
+bool is_leap(int year)
+{
+    return (year % 4 == 0 && year % 100 != 0) || year % 400 == 0;
+}
+
+// skolko dnej v mesyace
+int days_in_month(int month, int year)
+{
+    if (month == 2)
+    {
+        if (is_leap(year))
+            return 29;
+        return 28;
+    }
+
+    if (month == 4  month == 6  month == 9 || month == 11)
+        return 30;
+
+    return 31;
+}
+
+// proverka: data sushchestvuet i god ot 1970 do 2010
+bool is_valid_date(const Date& d)
+{
+    if (d.year < YEAR_MIN || d.year > YEAR_MAX)
+        return false;
+
+    if (d.month < 1 || d.month > 12)
+        return false;
+
+    if (d.day < 1 || d.day > days_in_month(d.month, d.year))
+        return false;
+
+    return true;
+}
+
+// vvod daty s proverkoj (data zapisyvaetsya pryamo v d)
+void input_date(Date& d)
+{
+    printf("Data rozhdeniya (den mesyac god, god ot %d do %d): ", YEAR_MIN, YEAR_MAX);
+    while (scanf("%hd %hd %d", &d.day, &d.month, &d.year) != 3 || !is_valid_date(d))
+    {
+        printf("Oshibka: takoj daty net ili god vne diapazona. Vvedite zanovo: ");
+        while (getchar() != '\n');
+    }
+    while (getchar() != '\n');
+}
+
+// vvod odnogo studenta (dannye zapisyvayutsya pryamo v st)
+void input_student(Student& st, int ex)
+{
+    int j;
+
+    printf("Familiya: ");
+    scanf("%29s", st.surname);
+
+    printf("Imya: ");
+    scanf("%29s", st.name);
+
+    input_date(st.birth);
+
+    for (j = 0; j < ex; j++)
+    {
+        printf("Ocenka po predmetu %s (ot 2 do 5): ", PREDMET[j]);
+        while (scanf("%d", &st.ball[j]) != 1  st.ball[j] < 2  st.ball[j] > 5)
+        {
+            printf("Oshibka: ocenka dolzhna byt ot 2 do 5, vvedite zanovo: ");
+            while (getchar() != '\n');
+        }
+    }
+    while (getchar() != '\n');
+}
+
+// vvod vseh studentov
+void input_students(Student s[], int n, int ex)
+{
+    int i;
+
+    for (i = 0; i < n; i++)
+    {
+        printf("\nInformaciya o %d studente\n", i + 1);
+        input_student(s[i], ex);
+    }
+}
+
+// srednij ball odnogo studenta
+double average(const Student& st, int ex)
+{
+    int j, sum = 0;
+
+    for (j = 0; j < ex; j++)
+        sum = sum + st.ball[j];
+
+    return (double)sum / ex;
+}
+
+// zagolovok tablicy (nazvaniya ekzamenov sokrashcheny do 3 bukv)
+void print_header(int ex)
+{
+    int j;
+
+    printf("%-15s %-15s %-10s  ", "Familiya", "Imya", "Rozhdenie");
+    for (j = 0; j < ex; j++)
+        printf("%-4.3s", PREDMET[j]);
+    printf("Sred\n");
+}
+
+// odna stroka tablicy (student, ego ocenki i srednij ball)
+void print_student(const Student& st, int ex)
+{
+    int j;
+
+    printf("%-15s %-15s %02d/%02d/%d  ", st.surname, st.name,
+        st.birth.day, st.birth.month, st.birth.year);
+    for (j = 0; j < ex; j++)
+        printf("%-4d", st.ball[j]);
+    printf("%.2f\n", average(st, ex));
+}
+
+// vyvod vseh studentov v vide tablicy
+void print_students(Student s[], int n, int ex)
+{
+    int i;
+
+    print_header(ex);
+    for (i = 0; i < n; i++)
+        print_student(s[i], ex);
+}
+
+// variant 2: vse ocenki "udovletvoritelno" (3)
+void variant2(Student s[], int n, int ex)
+{
+    int i, j, found = 0;
+
+    printf("\nVariant 2: vse ocenki udovletvoritelno\n");
+    printf("Rezultat:\n");
+    for (i = 0; i < n; i++)
+    {
+        j = 0;
+        while (j < ex && s[i].ball[j] == 3)
+            j++;
+if (j == ex)
+        {
+            if (found == 0)
+                print_header(ex);
+            print_student(s[i], ex);
+            found++;
+        }
+    }
+    if (found == 0)
+        printf("Takih studentov net\n");
+}
+
+// variant 15: srednij ball otlichaetsya ot srednego ballu gruppy ne bolee chem na K procentov
+void variant15(Student s[], int n, int ex, double K)
+{
+    int i, found = 0;
+    double avg = 0, delta, avg_i;
+
+    for (i = 0; i < n; i++)
+        avg = avg + average(s[i], ex);
+    avg = avg / n;
+
+    delta = avg * K / 100;
+
+    printf("\nVariant 15: srednij ball otlichaetsya ot srednego ballu gruppy ne bolee chem na %.1f%%\n", K);
+    printf("Srednij ball gruppy = %.2f (podhodyat ot %.2f do %.2f)\n", avg, avg - delta, avg + delta);
+    printf("Rezultat:\n");
+    for (i = 0; i < n; i++)
+    {
+        avg_i = average(s[i], ex);
+
+        if (avg_i >= avg - delta && avg_i <= avg + delta)
+        {
+            if (found == 0)
+                print_header(ex);
+            print_student(s[i], ex);
+            found++;
+        }
+    }
+    if (found == 0)
+        printf("Takih studentov net\n");
+}
+
+int main()
+{
+    Student s[N];
+    int ex = 0;
+    double K = 0;
+
+    printf("Vvedite kolichestvo ekzamenov (ot 3 do %d): ", MAX_EX);
+    while (scanf("%d", &ex) != 1  ex < 3  ex > MAX_EX)
+    {
+        printf("Oshibka: kolichestvo ekzamenov dolzhno byt ot 3 do %d: ", MAX_EX);
+        while (getchar() != '\n');
+    }
+    while (getchar() != '\n');
+
+    input_students(s, N, ex);
+
+    printf("\nSpisok gruppy:\n");
+    print_students(s, N, ex);
+
+    variant2(s, N, ex);
+
+    printf("\nVvedite K dlya varianta 15 (procenty, K >= 0): ");
+    while (scanf("%lf", &K) != 1 || K < 0)
+    {
+        printf("Oshibka: K dolzhno byt chislom >= 0: ");
+        while (getchar() != '\n');
+    }
+
+    variant15(s, N, ex, K);
+
+    return 0;
+}
+
+
+
+
+
+
+
+
