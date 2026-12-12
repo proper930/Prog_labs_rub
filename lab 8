@@ -1,0 +1,103 @@
+1-12 
+#define _CRT_SECURE_NO_WARNINGS
+#include <stdio.h>
+#include <stdlib.h>
+#include <locale.h>
+//1
+int prog(int arr[], int size) {
+	//проверка на 0
+	for (int i = 0;i < size; i++) {
+		if (arr[i] == 0){
+			return 0;
+
+		}
+	}
+	//проверка свойст прогрессии
+	for (int i = 1; i < size - 1;i++) {
+		if (arr[i] * arr[i] != arr[i - 1] * arr[i + 1]) {
+			return 0;//narysh
+		}
+	}
+	return 1;// vse podhodat
+}
+void task1() {
+	printf("Задача 1\n\n");
+	int n;
+	do {
+		printf("Введите кол десятвов чисел n: ");
+		if (scanf("%d", &n) != 1) {//успеш перем
+			printf("Ошибка ввода\n");
+			while (getchar() != '\n');
+			n = 0;
+		}
+
+	} while (n <= 0);
+	int k = 0;
+	int arr[10];
+	for (int i = 1;i <= n;i++) {
+		printf("Введите 10 целых чисел для %d-го десятка: ", i);
+		for (int j = 0;j < 10;j++) {//заполняет 
+			while (scanf("%d", &arr[j]) != 1) {
+				printf("Ошибка Введите целое число: ");
+				while (getchar() != '\n');
+			}
+		}
+		if (prog(arr, 10) == 1) {
+			k++;
+		}
+	}
+	printf("Количество десятков, составляющих геометрическую прогрессию : % d\n\n", k);
+}
+//12
+int poisk(int arr[], int size, int x) {
+		for (int i = 0;i < size;i++) {
+			if (arr[i] == x) {
+				return 1;// есть число
+			}
+		}
+		return 0;//чисел нет
+
+	}
+
+void task12() {
+	printf("Звдача 12 \n\n");
+	const int N = 40;
+	const int mn = 16;
+	const int mx = 89;
+	int arr[N];
+	printf("Сгенерированный  массив:\n");
+	for (int i = 0;i < N;i++) {
+		arr[i] = mn + rand() % (mx - mn + 1);// диапазон
+		printf("%d ", arr[i]);
+	}
+	printf("\n\n");
+	int mnum = -1;
+	int mxnum=-1;
+	for (int x = mn;x <= mx;x++) {
+		if (poisk(arr, N, x) == 0) {
+			if (mnum == -1) {
+				mnum = x;
+			}
+			mxnum = x;
+
+		}
+	}
+	if (mnum != -1) {
+		printf("Минимальное отсутствующее число: %d\n", mnum);
+		printf("Максимальное отсутствующее число: %d\n", mxnum);
+	}
+	else {
+		printf("Все числа из диапазона от %d до %d есть в массиве.\n", mn, mx);
+	}
+
+
+
+}
+int main() {
+	setlocale(LC_ALL, "rus");
+	task1();
+	task12();
+
+
+	return  0;
+}
