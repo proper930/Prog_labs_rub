@@ -203,3 +203,182 @@ int main() {
 
 	return  0;
 }
+#define _CRT_SECURE_NO_WARNINGS
+#include <stdio.h>
+#include <stdlib.h>
+#include <locale.h>
+//1
+int prog(int arr[], int size) { // о, ф
+	//проверка на 0
+	for (int i = 0; i < size; i++) {//проверка
+		if (arr[i] == 0) {
+			return 0;//нет пргресии
+
+		}
+	}
+	//проверка свойст прогрессии
+	for (int i = 1; i < size - 1; i++) {
+		if (arr[i] * arr[i] != arr[i - 1] * arr[i + 1]) {//4*4!=2*8
+			return 0;//нет прогресии
+		}
+	}
+	return 1;// vse podhodat
+}
+void task1() { // о
+	printf("Задача 1\n\n");
+	int n = 3;
+	int k = 0;//удачные десятки
+
+
+	int arr1[10] = { 3, 6, 12, 24, 48, 96, 192, 384, 768, 1536 };
+	int arr2[10] = { 5, 10, 15, 20, 25, 30, 35, 40, 45, 50 };
+	int arr3[10] = { 2, -4, 8, -16, 32, -64, 128, -256, 512, -1024 };
+
+	printf("1-й десяток: 3 6 12 24 48 96 192 384 768 1536\n");
+	if (prog(arr1, 10) == 1) {// в, а
+		k++;
+	}
+
+	printf("2-й десяток: 5 10 15 20 25 30 35 40 45 50\n");
+	if (prog(arr2, 10) == 1) { // в, а
+		k++;
+	}
+
+	printf("3-й десяток: 2 -4 8 -16 32 -64 128 -256 512 -1024\n");
+	if (prog(arr3, 10) == 1) { // в, а
+		k++;
+	}
+
+	printf("Количество десятков, составляющих геометрическую прогрессию : % d\n\n", k);
+}
+//12
+int poisk(int arr[], int size, int x) { // о, ф
+	for (int i = 0; i < size; i++) {
+		if (arr[i] == x) {
+			return 1;// есть число
+		}
+	}
+	return 0;//чисел нет
+
+}
+
+void task12() { // о
+	printf("Звдача 12 \n\n");
+	const int N = 40;//размер списка
+	const int mn = 16;//минимальная ганица
+	const int mx = 89;//максимальная
+	int arr[N];//cpicok
+	printf("Сгенерированный  массив:\n");
+	for (int i = 0; i < N; i++) {
+		arr[i] = mn + rand() % (mx - mn + 1);// диапазон от 16 до 89
+		printf("%d ", arr[i]);
+	}
+	printf("\n\n");
+	int mnum = -1;//poka pysto
+	int mxnum = -1;//poka pysto
+	for (int x = mn; x <= mx; x++) {
+		if (poisk(arr, N, x) == 0) { // в, а
+			if (mnum == -1) {
+				mnum = x;
+			}
+			mxnum = x;
+
+		}
+	}
+	if (mnum != -1) {//отсутствующее число
+		printf("Минимальное отсутствующее число: %d\n", mnum);
+		printf("Максимальное отсутствующее число: %d\n", mxnum);
+	}
+	else {
+		printf("Все числа из диапазона от %d до %d есть в массиве.\n", mn, mx);
+	}
+
+
+
+}
+int main() { // о
+	setlocale(LC_ALL, "rus");
+	task1(); // в
+	task12(); // в
+
+
+	return  0;
+}
+
+
+
+
+
+
+
+
+
+void(test(void));
+
+
+
+
+
+
+//rekyrsia
+#include <stdio.h>
+
+void print(int n) {
+	if (n > 0) {
+		printf("hello, world\n");
+		print(n - 1);
+	}
+}
+
+int main() {
+	print(100);
+	return 0;
+}
+
+
+
+
+//12
+void poisk(int arr[], int size, int x, int* res) {
+	*res = 0;
+	for (int i = 0; i < size; i++) {
+		if (arr[i] == x) {
+			*res = 1;
+			break;
+		}
+	}
+}
+
+void task12() {
+	printf("Звдача 12 \n\n");
+	const int N = 40;//размер списка
+	const int mn = 16;//минимальная ганица
+	const int mx = 89;//максимальная
+	int arr[N];//cpicok
+	printf("Сгенерированный  массив:\n");
+	for (int i = 0; i < N; i++) {
+		arr[i] = mn + rand() % (mx - mn + 1);// диапазон от 16 до 89
+		printf("%d ", arr[i]);
+	}
+	printf("\n\n");
+	int mnum = -1;//poka pysto
+	int mxnum = -1;//poka pysto
+	int res;
+	for (int x = mn; x <= mx; x++) {
+		poisk(arr, N, x, &res);
+		if (res == 0) {
+			if (mnum == -1) {
+				mnum = x;
+			}
+			mxnum = x;
+
+		}
+	}
+	if (mnum != -1) {//отсутствующее число
+		printf("Минимальное отсутствующее число: %d\n", mnum);
+		printf("Максимальное отсутствующее число: %d\n", mxnum);
+	}
+	else {
+		printf("Все числа из диапазона от %d до %d есть в массиве.\n", mn, mx);
+	}
+}
