@@ -101,3 +101,10 @@ int main() {
 
 	return  0;
 }
+// Отдельное задание от преподавателя (рекурсия на n членов)
+void recursion_task(int b, int q, int n) {
+    if (n <= 0) return;
+    printf("%d ", b);
+    recursion_task(b * q, q, n - 1);
+}
+
