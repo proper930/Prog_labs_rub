@@ -382,3 +382,28 @@ void task12() {
 		printf("Все числа из диапазона от %d до %d есть в массиве.\n", mn, mx);
 	}
 }
+
+фибиначе!!!!! 
+#define _CRT_SECURE_NO_WARNINGS
+#include <stdio.h>
+#include <stdlib.h>
+#include <locale.h>
+#include <math.h>
+
+
+int fib(int k) {
+    if (k <= 1) return k;
+    return fib(k - 1) + fib(k - 2);
+}
+
+
+void print_fib(int n) {
+    if (n <= 0) return;
+    print_fib(n - 1);
+    printf("%d ", fib(n - 1));
+}
+
+int main() {
+    print_fib(10); 
+    return 0;
+}
